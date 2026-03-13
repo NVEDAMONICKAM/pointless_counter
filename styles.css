@@ -1,0 +1,254 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+	height: 100vh;
+	width: 100vw;
+	background: #0b0b5a;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	overflow: hidden;
+}
+
+/* Main frame */
+
+.container {
+	position: relative;
+	width: 360px;
+	height: 90vh;
+	background: #101067;
+	border-radius: 30px;
+	box-shadow: 0 0 40px rgba(0, 0, 0, 0.6) inset;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+/* Purple side panels */
+
+.container::before,
+.container::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	width: 60px;
+	height: 100%;
+	background: linear-gradient(180deg,
+			#a600ff,
+			#ff00cc);
+}
+
+.container::before {
+	left: 0;
+	border-radius: 30px 0 0 30px;
+}
+
+.container::after {
+	right: 0;
+	border-radius: 0 30px 30px 0;
+}
+
+/* Score oval */
+
+.score-board {
+	margin-top: 30px;
+	width: 200px;
+	height: 80px;
+	background: #0d3c2e;
+	border-radius: 60px;
+	border: 6px solid #e6d4a3;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 2;
+}
+
+#score {
+	font-size: 46px;
+	font-weight: bold;
+	color: #ffe600;
+}
+
+/* Bar container */
+
+.bar-container {
+	position: absolute;
+	bottom: 0;
+	width: 200px;
+	height: 72%;
+	display: flex;
+	justify-content: center;
+	align-items: flex-end;
+	overflow: hidden;
+}
+
+/* Metallic bar */
+
+#bar {
+	width: 180px;
+	height: 100%;
+	background: linear-gradient(90deg,
+			#1f2e8f,
+			#6c8bd6,
+			#b5c6ff,
+			#6c8bd6,
+			#1f2e8f);
+	border-radius: 6px;
+	position: relative;
+	transition: height 0.1s linear;
+}
+
+/* Pink top light */
+
+#bar::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 8px;
+	background: #ff4de1;
+	box-shadow: 0 0 20px #ff4de1;
+}
+
+/* Moving light shimmer */
+
+#bar::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -40%;
+	width: 40%;
+	height: 100%;
+	background: linear-gradient(90deg,
+			transparent,
+			rgba(255, 255, 255, 0.35),
+			transparent);
+	animation: shine 2s linear infinite;
+}
+
+@keyframes shine {
+	0% {
+		left: -40%
+	}
+
+	100% {
+		left: 140%
+	}
+}
+
+
+/* Pointless glow */
+@keyframes pointlessGlow {
+
+	0% {
+		box-shadow: 0 0 0px gold;
+	}
+
+	50% {
+		box-shadow:
+			0 0 25px #ffd700,
+			0 0 60px #ffd700,
+			0 0 90px rgba(255, 215, 0, 0.6);
+	}
+
+	100% {
+		box-shadow: 0 0 0px gold;
+	}
+
+}
+
+.pointless {
+	animation: pointlessGlow 1s ease-in-out infinite;
+}
+
+/* Inner board frame */
+
+.board-frame {
+	position: absolute;
+	top: 20px;
+	bottom: 20px;
+	left: 70px;
+	right: 70px;
+
+	background: linear-gradient(180deg,
+			#1b1b8f,
+			#0e0e5e);
+
+	border-radius: 20px;
+
+	box-shadow:
+		inset 0 0 25px rgba(0, 0, 0, 0.8),
+		0 0 15px rgba(0, 0, 0, 0.5);
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.bar-container {
+	position: absolute;
+	bottom: 40px;
+	width: 200px;
+	height: 65%;
+
+	background: rgba(0, 0, 0, 0.25);
+	border-radius: 8px;
+
+	box-shadow:
+		inset 0 0 15px rgba(0, 0, 0, 0.7);
+
+	display: flex;
+	justify-content: center;
+	align-items: flex-end;
+
+	overflow: hidden;
+}
+
+.input-box {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.input-box input {
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+	border: none;
+	outline: none;
+	caret-color: transparent;
+}
+
+/* incorrect answer glow */
+
+@keyframes incorrectGlow {
+
+	0% {
+		box-shadow: 0 0 0px red;
+	}
+
+	50% {
+		box-shadow:
+			0 0 25px #ff0000,
+			0 0 60px #ff0000,
+			0 0 90px rgba(255, 0, 0, 0.6);
+	}
+
+	100% {
+		box-shadow: 0 0 0px red;
+	}
+
+}
+
+.incorrect {
+	animation: incorrectGlow 1s ease-in-out infinite;
+}
